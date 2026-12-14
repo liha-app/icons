@@ -1,0 +1,872 @@
+/* 上に淡い色の題の面、その下端に重ねて分類と検索の札、止まる道具の列、アイコンの格子を並べる。
+   アイコンを選ぶと、下に詳細の札が浮く。色と間隔は Liha UI のトークン（--lx-*）に従い、
+   ライト・ダークのどちらでも同じ面の重なり（白 → 灰 → 一段暗い灰）になる */
+.icon-gallery {
+  --icon-gallery-width: 76rem;
+  --icon-gallery-gutter: var(--lx-space-8);
+  min-block-size: 100dvh;
+  background: var(--lx-content);
+  color: var(--lx-text);
+}
+.icon-gallery-ink {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+  color: var(--lx-text-strong);
+}
+.icon-gallery-live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 題：主役の色を薄く混ぜた面 ---------- */
+.icon-gallery-hero {
+  padding: var(--lx-space-8) var(--icon-gallery-gutter) calc(var(--lx-space-8) + 2.25rem);
+  background: var(--lx-surface-sunken);
+  overflow-x: clip;
+}
+.icon-gallery-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lx-space-8);
+  max-inline-size: var(--icon-gallery-width);
+  margin-inline: auto;
+}
+.icon-gallery-hero-text {
+  display: grid;
+  justify-items: start;
+  gap: var(--lx-space-4);
+  min-inline-size: 0;
+}
+.icon-gallery-news {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  padding: 3px var(--lx-space-3) 3px 3px;
+  border-radius: var(--lx-radius-full);
+  background: var(--lx-content);
+  box-shadow: var(--lx-shadow-raised);
+  color: var(--lx-text);
+  font-size: var(--lx-text-sm);
+  text-decoration: none;
+  transition: background var(--lx-duration) var(--lx-easing);
+}
+.icon-gallery-news:hover {
+  background: var(--lx-surface);
+}
+.icon-gallery-news:focus-visible {
+  outline: 2px solid var(--lx-focus-ring);
+  outline-offset: 2px;
+}
+.icon-gallery-news svg {
+  color: var(--lx-text-muted);
+}
+.icon-gallery-title.lx-heading {
+  margin: var(--lx-space-1) 0 0;
+  color: var(--lx-text-strong);
+  max-inline-size: 22em;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  font-size: clamp(1.875rem, 1.2rem + 1.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.icon-gallery-install {
+  display: grid;
+  justify-items: start;
+  gap: var(--lx-space-5);
+  margin-block-start: var(--lx-space-2);
+}
+/* 切り替えとコマンドとコピーを1本の帯に。帯は面の色、切り替えの溝は1段暗く */
+.icon-gallery-command {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lx-space-3);
+  padding: var(--lx-space-1);
+  padding-inline-end: var(--lx-space-1);
+  border-radius: var(--lx-radius-md);
+  background: var(--lx-surface);
+}
+.icon-gallery-command .lx-segmented {
+  background: var(--lx-surface-sunken);
+}
+.icon-gallery-command code {
+  min-inline-size: 15.5rem;
+  color: var(--lx-text-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--lx-text-sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* 題の下のボタン。部品の大きさは lg までなので、題の所だけ一回り大きくする（詳細のボタンには掛けない） */
+.icon-gallery-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lx-space-3);
+}
+.icon-gallery-cta > .lx-button {
+  min-inline-size: 11rem;
+  block-size: 3.25rem;
+  padding-inline: var(--lx-space-6);
+  font-size: 1rem;
+}
+.icon-gallery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lx-space-3) var(--lx-space-10, 2.5rem);
+  margin: var(--lx-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-gallery-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  color: var(--lx-text);
+  font-size: var(--lx-text-lg);
+  font-weight: 500;
+  text-decoration: none;
+}
+.icon-gallery-links a:hover {
+  color: var(--lx-text-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.icon-gallery-links svg {
+  color: var(--lx-text-muted);
+}
+.icon-gallery-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lx-space-2) 0;
+  margin: var(--lx-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-gallery-features li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  padding-inline: var(--lx-space-5);
+  color: var(--lx-text-strong);
+  font-size: var(--lx-text-sm);
+  font-weight: 500;
+}
+.icon-gallery-features li:first-child {
+  padding-inline-start: 0;
+}
+.icon-gallery-features li + li {
+  border-inline-start: 1px solid var(--lx-divider);
+}
+.icon-gallery-features svg {
+  color: var(--lx-accent);
+}
+
+/* 飾りの絵。札は白い面、1枚だけ主役の色を薄く塗る。線は文字の色 */
+.icon-gallery-logo {
+  flex: none;
+  inline-size: 15rem;
+  block-size: auto;
+  color: var(--lx-text-strong);
+}
+/* 出てくるときの動きは Liha UI のトップのロゴと同じ。作図線を引き、細い輪郭をなぞり、
+   最後に塗りと線を出して細い輪郭を消す。作図線は薄くして残す */
+.icon-gallery-logo .icons-logo-guide {
+  opacity: 0.5;
+  animation: icons-logo-guide-fade 0.5s 1.92s both;
+}
+.icon-gallery-logo .icons-logo-guide path,
+.icon-gallery-logo .icons-logo-guide circle:not(.icons-logo-point),
+.icon-gallery-logo .icons-logo-outline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: icons-logo-draw 0.75s cubic-bezier(0.3, 0.65, 0.3, 1) both;
+}
+.icon-gallery-logo .icons-logo-point {
+  animation: icons-logo-fill 0.25s ease-out both;
+}
+.icon-gallery-logo .icons-logo-outline {
+  animation: icons-logo-outline-fade 0.45s 1.94s both;
+}
+.icon-gallery-logo .icons-logo-mark path {
+  animation: icons-logo-fill 0.42s ease-out both;
+}
+/* くねくねは最後にペンで描くように引く */
+.icon-gallery-logo .icons-logo-scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: icons-logo-draw 0.6s cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+@keyframes icons-logo-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes icons-logo-fill {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes icons-logo-guide-fade {
+  from { opacity: 0.5; }
+  to { opacity: 0.32; }
+}
+@keyframes icons-logo-outline-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon-gallery-logo * {
+    animation: none !important;
+  }
+  .icon-gallery-logo .icons-logo-guide {
+    opacity: 0.32;
+  }
+  .icon-gallery-logo .icons-logo-outline {
+    opacity: 0;
+  }
+}
+.icon-gallery-art {
+  flex: none;
+  inline-size: 17.5rem;
+  block-size: auto;
+}
+.icon-gallery-art .grid line {
+  stroke: color-mix(in srgb, var(--lx-accent) 14%, transparent);
+  stroke-width: 1;
+}
+.icon-gallery-art .tile {
+  fill: var(--lx-content);
+  stroke: var(--lx-text-strong);
+  stroke-width: 2.5;
+}
+.icon-gallery-art .tile.tint {
+  fill: color-mix(in srgb, var(--lx-accent) 22%, var(--lx-content));
+}
+.icon-gallery-art .ink {
+  fill: none;
+  stroke: var(--lx-text-strong);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-gallery-art .spark path {
+  fill: none;
+  stroke: var(--lx-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ---------- 本文：題の面の下端に検索の札を半分重ねる ---------- */
+.icon-gallery-body {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--icon-gallery-width) + 2 * var(--icon-gallery-gutter));
+  margin-inline: auto;
+  padding: 0 var(--icon-gallery-gutter) calc(var(--lx-space-8) * 2);
+}
+.icon-gallery-search {
+  position: sticky;
+  z-index: 2;
+  inset-block-start: var(--lx-space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  margin-block: -2.25rem var(--lx-space-5);
+  padding: var(--lx-space-2);
+  border-radius: var(--lx-radius-xl);
+  background: var(--lx-surface-overlay);
+  box-shadow: var(--lx-shadow-raised);
+}
+.icon-gallery-search .lx-search {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+/* 札の中の検索欄は枠も塗りも消し、札そのものを欄に見せる */
+.icon-gallery-search .lx-input-group {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.icon-gallery-divider {
+  flex: none;
+  inline-size: 1px;
+  block-size: 1.5rem;
+  background: var(--lx-divider);
+}
+
+/* ---------- 太さ・大きさ・色・道具：検索と同じ札に並べる ---------- */
+.icon-gallery-weight.lx-select-trigger {
+  flex: none;
+  inline-size: 8rem;
+}
+.icon-gallery-size {
+  display: flex;
+  flex: 0 1 14rem;
+  align-items: center;
+  gap: var(--lx-space-3);
+  min-inline-size: 10rem;
+  padding-inline: var(--lx-space-3);
+}
+/* 数字が変わっても幅を変えず、つまみを動かさない */
+.icon-gallery-size-value {
+  flex: none;
+  inline-size: 3.25em;
+  color: var(--lx-text-strong);
+  font-size: var(--lx-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.icon-gallery-size .lx-slider {
+  flex: 1 1 auto;
+}
+.icon-gallery-color {
+  flex: none;
+  inline-size: 9.5rem;
+}
+.icon-gallery-color .lx-input {
+  font-variant-numeric: tabular-nums;
+  text-transform: lowercase;
+}
+
+/* ---------- 格子：大きさに合わせてマスの幅を変える ---------- */
+.icon-gallery-main {
+  display: grid;
+  gap: var(--lx-space-6);
+}
+/* 分類の見出し。名前・個数・残りの幅に細い線 */
+.icon-gallery-group + .icon-gallery-group {
+  margin-block-start: var(--lx-space-8);
+}
+.icon-gallery-group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  margin: 0 0 var(--lx-space-3);
+  font-size: var(--lx-font-size-sm, 0.875rem);
+  line-height: 1.5;
+}
+.icon-gallery-group-head::after {
+  content: '';
+  flex: 1;
+  block-size: 1px;
+  margin-inline-start: var(--lx-space-2);
+  background: var(--lx-border);
+}
+.icon-gallery-group-label {
+  font-weight: 600;
+  color: var(--lx-text-strong);
+}
+.icon-gallery-group-count {
+  color: var(--lx-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.icon-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--icon-gallery-tile, 64px), 1fr));
+  gap: var(--lx-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-gallery-tile {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--lx-radius-lg);
+  background: var(--lx-surface);
+  color: var(--lx-text-strong);
+  cursor: pointer;
+  transition:
+    background var(--lx-duration) var(--lx-easing),
+    box-shadow var(--lx-duration) var(--lx-easing);
+}
+.icon-gallery-tile:hover {
+  background: var(--lx-surface-sunken);
+}
+.icon-gallery-tile:focus-visible {
+  outline: 2px solid var(--lx-focus-ring);
+  outline-offset: 2px;
+}
+.icon-gallery-tile[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--lx-accent) 12%, var(--lx-content));
+  box-shadow: inset 0 0 0 2px var(--lx-accent);
+}
+.icon-gallery-tile svg {
+  flex: none;
+}
+.icon-gallery-empty {
+  display: grid;
+  place-items: center;
+  padding: calc(var(--lx-space-8) * 2) var(--lx-space-4);
+  border-radius: var(--lx-radius-xl);
+  background: var(--lx-surface);
+}
+/* 詳細の札が開いている間は、最後の行が札に隠れないよう下を空ける */
+.icon-gallery[data-panel='open'] .icon-gallery-body {
+  padding-block-end: 16rem;
+}
+
+/* ---------- 詳細の札：下に浮かせ、左に大きな見本、右に名前と書き出し ---------- */
+.icon-gallery-panel {
+  position: fixed;
+  z-index: 10;
+  inset-block-end: var(--lx-space-5);
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--lx-space-5);
+  box-sizing: border-box;
+  inline-size: min(52rem, calc(100% - 2 * var(--lx-space-5)));
+  margin-inline: auto;
+  padding: var(--lx-space-4);
+  border-radius: var(--lx-radius-xl);
+  background: var(--lx-surface-overlay);
+  box-shadow: var(--lx-shadow-overlay);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .icon-gallery-panel {
+    animation: icon-gallery-rise 220ms var(--lx-easing);
+  }
+}
+/* 文書のページに埋め込んだときは、画面の中央ではなく一覧の幅に合わせて下に止める（横の目次に重ねない） */
+.icon-gallery[data-layout='embedded'] .icon-gallery-panel {
+  position: sticky;
+  inline-size: 100%;
+}
+@keyframes icon-gallery-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+/* 見本は 16 区切りの方眼に置く。アイコンの 256 の座標の 16 ごとが 1 マスになる */
+.icon-gallery-preview {
+  display: grid;
+  place-items: center;
+  inline-size: 7.5rem;
+  block-size: 7.5rem;
+  border-radius: var(--lx-radius-lg);
+  background:
+    linear-gradient(var(--icon-gallery-grid-line) 1px, transparent 1px) 16px 16px / 8px 8px,
+    linear-gradient(90deg, var(--icon-gallery-grid-line) 1px, transparent 1px) 16px 16px / 8px 8px,
+    var(--lx-surface);
+  color: var(--lx-text-strong);
+  --icon-gallery-grid-line: color-mix(in srgb, var(--lx-text) 9%, transparent);
+}
+.icon-gallery-detail {
+  display: grid;
+  align-content: start;
+  gap: var(--lx-space-2);
+  min-inline-size: 0;
+}
+.icon-gallery-detail-head {
+  display: flex;
+  /* 版の札は名前の文字の並びに合わせる（中央だと下がりのない字より上に浮いて見える） */
+  align-items: baseline;
+  gap: var(--lx-space-3);
+}
+.icon-gallery-name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--lx-text-strong);
+  font-size: var(--lx-text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.icon-gallery-version {
+  font-variant-numeric: tabular-nums;
+}
+.icon-gallery-close {
+  align-self: center;
+  margin-inline-start: auto;
+}
+.icon-gallery-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lx-space-2);
+}
+.icon-gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lx-space-2);
+  margin-block-start: var(--lx-space-2);
+}
+
+/* ---------- 題の面の上の帯 ---------- */
+.icon-gallery-hero-bar {
+  max-inline-size: var(--icon-gallery-width);
+  margin: 0 auto var(--lx-space-8);
+}
+.icons-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-6);
+}
+.icons-bar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lx-space-3);
+  color: var(--lx-text-strong);
+  font-size: var(--lx-text-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+/* 小さく置くので、作図線と点は太めにして見えるようにする */
+.icon-gallery-logo.icons-bar-logo {
+  inline-size: 4.5rem;
+}
+.icons-bar-logo .icons-logo-guide {
+  stroke-width: 1.1;
+}
+.icons-bar-logo .icons-logo-point {
+  r: 1.6;
+}
+.icons-bar-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+}
+.icons-bar-controls .lx-segmented {
+  background: var(--lx-surface);
+}
+
+/* ---------- 題の横の使用例。小さな画面を重ねる ---------- */
+/* 大きく見せ、右と上下は題の面からはみ出してよい（面の外は切る） */
+.icons-showcase {
+  position: relative;
+  flex: none;
+  inline-size: 30rem;
+  block-size: 24rem;
+  zoom: 1.5;
+  margin-block: -2.5rem 0;
+  margin-inline-end: -7rem;
+  color: var(--lx-text-strong);
+  font-size: var(--lx-text-sm);
+}
+.icons-showcase-card {
+  position: absolute;
+  background: var(--lx-surface);
+  border-radius: var(--lx-radius-xl);
+  box-shadow: var(--lx-shadow-raised);
+  animation: icons-showcase-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.icons-showcase-card small {
+  display: block;
+  color: var(--lx-text-muted);
+  font-size: 0.75rem;
+}
+@keyframes icons-showcase-in {
+  from { opacity: 0; translate: 0 0.75rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+.icons-showcase-editor {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 19rem;
+  padding: var(--lx-space-3);
+  rotate: 2deg;
+}
+.icons-showcase-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-block-end: var(--lx-space-3);
+  border-block-end: 1px solid var(--lx-divider);
+}
+.icons-showcase-toolbar span,
+.icons-showcase-tabs span {
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--lx-radius-md);
+}
+.icons-showcase-toolbar span.is-on {
+  background: var(--lx-surface-sunken);
+}
+.icons-showcase-toolbar i {
+  inline-size: 1px;
+  block-size: 1.25rem;
+  margin-inline: 4px;
+  background: var(--lx-divider);
+}
+.icons-showcase-lines {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: var(--lx-space-3) var(--lx-space-8);
+}
+.icons-showcase-lines b {
+  block-size: 0.5rem;
+  border-radius: 99px;
+  background: var(--lx-surface-sunken);
+}
+.icons-showcase-ai {
+  position: absolute;
+  inset-block-end: var(--lx-space-3);
+  inset-inline-end: var(--lx-space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--lx-radius-full);
+  background: var(--lx-accent-solid);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+.icons-showcase-phone {
+  inset-block-start: 3.5rem;
+  inset-inline-start: 0;
+  inline-size: 15rem;
+  padding: var(--lx-space-4) var(--lx-space-3) var(--lx-space-3);
+  rotate: -3deg;
+  z-index: 1;
+}
+.icons-showcase-phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--lx-space-1);
+  font-size: var(--lx-text-md);
+}
+.icons-showcase-phone ul {
+  display: grid;
+  gap: 2px;
+  margin: var(--lx-space-3) 0;
+  padding: 0;
+  list-style: none;
+}
+.icons-showcase-phone li {
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  padding: var(--lx-space-2) var(--lx-space-1);
+}
+.icons-showcase-avatar,
+.icons-showcase-cover {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--lx-radius-full);
+  background: var(--lx-surface-sunken);
+}
+.icons-showcase-mail {
+  flex: 1;
+  min-inline-size: 0;
+}
+.icons-showcase-mail strong,
+.icons-showcase-mail small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.icons-showcase-mail strong {
+  font-size: 0.8125rem;
+}
+.icons-showcase-star,
+.icons-showcase-heart {
+  flex: none;
+  color: var(--lx-accent);
+}
+.icons-showcase-tabs {
+  display: flex;
+  justify-content: space-around;
+  padding-block-start: var(--lx-space-2);
+  border-block-start: 1px solid var(--lx-divider);
+  color: var(--lx-text-muted);
+}
+.icons-showcase-tabs span.is-on {
+  color: var(--lx-accent);
+}
+.icons-showcase-player {
+  inset-block-end: 0;
+  inset-inline-end: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-3);
+  inline-size: 21rem;
+  padding: var(--lx-space-3);
+  rotate: -1.5deg;
+  z-index: 2;
+}
+.icons-showcase-cover {
+  border-radius: var(--lx-radius-lg);
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+.icons-showcase-song {
+  flex: 1;
+  min-inline-size: 0;
+}
+.icons-showcase-progress {
+  display: block;
+  block-size: 4px;
+  margin-block-start: 0.375rem;
+  border-radius: 99px;
+  background: var(--lx-surface-sunken);
+}
+.icons-showcase-progress b {
+  display: block;
+  inline-size: 38%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--lx-text-strong);
+}
+.icons-showcase-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+}
+.icons-showcase-play {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--lx-radius-full);
+  background: var(--lx-text-strong);
+  color: var(--lx-surface);
+}
+.icons-showcase-toast {
+  inset-block-start: 0.75rem;
+  inset-inline-start: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lx-space-2);
+  padding: 0.5rem 0.875rem 0.5rem 0.625rem;
+  border-radius: var(--lx-radius-full);
+  font-weight: 600;
+  rotate: -4deg;
+  z-index: 3;
+}
+.icons-showcase-toast svg {
+  color: var(--lx-success-solid);
+}
+@media (prefers-reduced-motion: reduce) {
+  .icons-showcase-card {
+    animation: none !important;
+  }
+}
+@media (max-width: 960px) {
+  .icons-showcase {
+    display: none;
+  }
+}
+
+/* ---------- 狭い窓 ---------- */
+@media (max-width: 960px) {
+  .icon-gallery-art {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .icon-gallery {
+    --icon-gallery-gutter: var(--lx-space-4);
+  }
+  .icon-gallery-hero {
+    padding-block-start: var(--lx-space-6);
+  }
+  /* 特長は縦に積み、区切りの線を消す */
+  .icon-gallery-features {
+    flex-direction: column;
+  }
+  .icon-gallery-features li,
+  .icon-gallery-features li + li {
+    padding-inline: 0;
+    border-inline-start: 0;
+  }
+  .icon-gallery-search {
+    flex-wrap: wrap;
+  }
+  .icon-gallery-search .icon-gallery-divider,
+  .icon-gallery-search .lx-menu-item-shortcut {
+    display: none;
+  }
+  /* 太さと検索を1行目に、大きさ・色・戻すをその下に */
+  .icon-gallery-weight.lx-select-trigger {
+    inline-size: 7rem;
+  }
+  .icon-gallery-search .lx-search {
+    flex-basis: calc(100% - 8rem);
+  }
+  .icon-gallery-size {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  .icon-gallery-panel {
+    grid-template-columns: minmax(0, 1fr);
+    inset-block-end: var(--lx-space-3);
+  }
+  .icon-gallery-preview {
+    display: none;
+  }
+}
+
+/* ---------- 文書のページの中に置く：題を省き、帯を本文の流れに置く ---------- */
+.icon-gallery[data-layout='embedded'] {
+  --icon-gallery-gutter: 0px;
+  min-block-size: 0;
+  background: transparent;
+}
+.icon-gallery[data-layout='embedded'] .icon-gallery-search {
+  margin-block-start: 0;
+}
+
+/* 「使い方」のモーダル。ページを移らずに読む */
+.icon-gallery-usage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-block-size: min(88dvh, 52rem);
+  padding: 0;
+}
+.icon-gallery-usage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lx-space-4);
+  padding: var(--lx-space-5) var(--lx-space-6) var(--lx-space-3);
+}
+.icon-gallery-usage-close {
+  margin-inline-end: calc(var(--lx-space-2) * -1);
+}
+.icon-gallery-usage-body {
+  overflow-y: auto;
+  padding: 0 var(--lx-space-6) var(--lx-space-6);
+}
+.icons-usage {
+  display: grid;
+  gap: var(--lx-space-4);
+  color: var(--lx-text);
+  font-size: var(--lx-text-md);
+  line-height: 1.8;
+}
+.icons-usage p,
+.icons-usage ul,
+.icons-usage h3 {
+  margin: 0;
+}
+.icons-usage ul {
+  padding-inline-start: 1.25em;
+}
+.icons-usage h3 {
+  margin-block-start: var(--lx-space-2);
+  color: var(--lx-text-strong);
+  font-size: var(--lx-text-lg);
+}
+.icons-usage :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}

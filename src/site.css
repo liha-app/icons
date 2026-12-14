@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  background: var(--lx-content);
+  color: var(--lx-text);
+  font: var(--lx-text-md) / 1.5 var(--lx-font);
+}

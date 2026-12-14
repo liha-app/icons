@@ -1,0 +1,22 @@
+/* アイコンの操作例。見本は並べたアイコン、欄はスライダーに今の値を添える */
+.icons-playground-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lx-space-5);
+  min-block-size: 10rem;
+  padding: var(--lx-space-6);
+}
+.icons-playground-slider {
+  display: grid;
+  grid-template-columns: 1fr 2.5rem;
+  align-items: center;
+  gap: var(--lx-space-3);
+}
+.icons-playground-slider output {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  color: var(--lx-text-muted);
+  font-size: var(--lx-text-sm);
+}

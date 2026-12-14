@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Liha Icons</title>
+    <meta name="description" content="Liha Icons（@liha-ui/icons）。シンプルな形と程よい丸みのアイコンを、線と塗りの2種類で。名前や日本語の言葉で探して SVG と JSX でコピーできる。" />
+    <link rel="canonical" href="https://icons.liha.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Liha Icons" />
+    <meta property="og:url" content="https://icons.liha.dev/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      ;(() => {
+        // 配色は前に選んだもの（starlight-theme）。既定はライト
+        let stored = null
+        try { stored = localStorage.getItem('starlight-theme') } catch {}
+        const theme = stored === 'dark' ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
