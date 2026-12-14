@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { IconsShowcase } from './IconsShowcase'
 import { IconsTopBar, type IconsLang } from './IconsTopBar'
 import { IconsUsage } from './IconsUsage'
@@ -32,41 +32,40 @@ const links = {
   en: { request: 'Request an icon', title: 'Icon request: ' }
 }
 
-/** 言語は ?lang=en、前に選んだもの（localStorage）、日本語の順に決める。 */
-function useLang() {
-  const [lang, setLang] = useState<IconsLang>('ja')
+const pathOf = (lang: IconsLang) => (lang === 'en' ? '/en/' : '/')
+
+/**
+ * 言語はページごと（日本語は /、英語は /en/）。題や説明もページごとに違うので、切り替えはページを移る。
+ * 前に選んだ言語（localStorage）や古い ?lang=en で来たときも、その言語のページへ移る。
+ */
+function useLang(lang: IconsLang) {
+  const go = (next: IconsLang, remember: boolean) => {
+    if (remember) {
+      try {
+        localStorage.setItem(LANG_KEY, next)
+      } catch {}
+    }
+    location.replace(pathOf(next) + location.hash)
+  }
   useEffect(() => {
     const fromUrl = new URLSearchParams(location.search).get('lang')
     let stored: string | null = null
     try {
       stored = localStorage.getItem(LANG_KEY)
     } catch {}
-    const initial = fromUrl ?? stored
-    if (initial === 'en' || initial === 'ja') setLang(initial)
+    const wanted = fromUrl ?? stored
+    if ((wanted === 'en' || wanted === 'ja') && wanted !== lang) go(wanted, false)
+    else if (fromUrl) history.replaceState(history.state, '', pathOf(lang))
   }, [])
-  useEffect(() => {
-    document.documentElement.lang = lang
-  }, [lang])
-  const change = (next: IconsLang) => {
-    setLang(next)
-    try {
-      localStorage.setItem(LANG_KEY, next)
-    } catch {}
-    const url = new URL(location.href)
-    if (next === 'ja') url.searchParams.delete('lang')
-    else url.searchParams.set('lang', next)
-    history.replaceState(history.state, '', url)
-  }
-  return [lang, change] as const
+  return [lang, (next: IconsLang) => next !== lang && go(next, true)] as const
 }
 
 /**
  * アイコンのページ。テンプレートの IconGallery を題つきの1枚のページとして置く。
  * 上の帯にロゴと言語・テーマの切り替え、題の下に導入のコマンド、横に使用例を出す。
- * アイコンの部品は Astro から props で渡せない（島へは値しか送れない）ので、ここで読み込む。
  */
-export function IconCatalog() {
-  const [lang, setLang] = useLang()
+export function IconCatalog({ initialLang = 'ja' }: { initialLang?: IconsLang }) {
+  const [lang, setLang] = useLang(initialLang)
   const categories = useMemo(
     () =>
       lang === 'en'

@@ -1,0 +1,27 @@
+---
+import '@liha-ui/react/styles.css'
+import '../../site.css'
+import { OgCard } from '../../OgCard'
+import type { IconsLang } from '../../IconsTopBar'
+
+// OG 画像の下書き。scripts/og.mjs がこのページを撮る。検索には出さない。
+export function getStaticPaths() {
+  return [{ params: { lang: 'ja' } }, { params: { lang: 'en' } }]
+}
+const lang = Astro.params.lang as IconsLang
+---
+
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>OG</title>
+    <style is:global>
+      body { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <OgCard lang={lang} />
+  </body>
+</html>

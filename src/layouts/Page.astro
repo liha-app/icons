@@ -1,0 +1,108 @@
+---
+import '@liha-ui/react/styles.css'
+import '../site.css'
+import { iconMeta } from '@liha-ui/icons'
+import type { IconsLang } from '../IconsTopBar'
+
+interface Props {
+  lang: IconsLang
+}
+
+const { lang } = Astro.props
+const count = iconMeta.length
+const site = 'https://icons.liha.dev'
+const urls = { ja: `${site}/`, en: `${site}/en/` }
+
+const copy = {
+  ja: {
+    title: `Liha Icons — 線と塗りの ${count} 個のアイコン（React）`,
+    description: `Liha Icons（@liha-ui/icons）は、シンプルな形と程よい丸みの ${count} 個のアイコン集です。どれも線と塗りの2種類があり、React の部品として使えます。名前や日本語の言葉で探して、SVG や JSX をそのままコピーできます。`,
+    locale: 'ja_JP',
+    image: `${site}/og/ja.png`,
+    imageAlt: 'Liha Icons のロゴとアイコンの並び'
+  },
+  en: {
+    title: `Liha Icons — ${count} outline and fill icons for React`,
+    description: `Liha Icons (@liha-ui/icons) is a set of ${count} icons with simple shapes and gentle curves. Each comes in outline and fill as a React component. Search by name and copy the SVG or JSX.`,
+    locale: 'en_US',
+    image: `${site}/og/en.png`,
+    imageAlt: 'The Liha Icons logo and a grid of icons'
+  }
+}[lang]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      name: 'Liha Icons',
+      url: urls[lang],
+      inLanguage: lang,
+      description: copy.description
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      name: '@liha-ui/icons',
+      description: copy.description,
+      url: urls[lang],
+      codeRepository: 'https://github.com/liha-app/icons',
+      programmingLanguage: ['TypeScript', 'React'],
+      license: 'https://opensource.org/licenses/MIT',
+      image: copy.image
+    }
+  ]
+}
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.title}</title>
+    <meta name="description" content={copy.description} />
+    <link rel="canonical" href={urls[lang]} />
+    <link rel="alternate" hreflang="ja" href={urls.ja} />
+    <link rel="alternate" hreflang="en" href={urls.en} />
+    <link rel="alternate" hreflang="x-default" href={urls.ja} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f6f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1a1c" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Liha Icons" />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:url" content={urls[lang]} />
+    <meta property="og:locale" content={copy.locale} />
+    <meta property="og:locale:alternate" content={lang === 'ja' ? 'en_US' : 'ja_JP'} />
+    <meta property="og:image" content={copy.image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={copy.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.title} />
+    <meta name="twitter:description" content={copy.description} />
+    <meta name="twitter:image" content={copy.image} />
+    <meta name="twitter:image:alt" content={copy.imageAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      ;(() => {
+        // 配色は前に選んだもの（starlight-theme）。既定はライト
+        let stored = null
+        try {
+          stored = localStorage.getItem('starlight-theme')
+        } catch {}
+        const theme = stored === 'dark' ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
