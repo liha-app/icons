@@ -10,4 +10,4 @@ pnpm dev
 pnpm build
 ```
 
-`main` に入ると GitHub Pages へ公開される。
+Cloudflare Pages（Liha アカウントの `liha-icons`）に置いている。公開は `CLOUDFLARE_ACCOUNT_ID=<Liha のアカウントID> pnpm deploy:site` で行う（wrangler にログイン済みであること）。
